@@ -134,39 +134,6 @@ npm run dev
 
 ---
 
-## Cómo añadir un nuevo juego (ranuras `04–09`)
-
-El hub `3×3` está desacoplado de cada juego mediante [`shared/games/registry.ts`](shared/games/registry.ts). Para convertir una casilla `Próximamente` en un juego jugable:
-
-1. **Declara la casilla en [`shared/games/registry.ts`](shared/games/registry.ts)** cambiando `status: 'coming_soon'` por `'playable'`, con su `id`, `title`, `subtitle`, rango de jugadores y color de acento:
-
-   ```ts
-   {
-     slotIndex: 3, // Casilla 04
-     id: 'mi-juego',
-     code: '04',
-     status: 'playable',
-     title: 'Mi Juego',
-     subtitle: '2–4 J · Descripción breve',
-     minPlayers: 2,
-     maxPlayers: 4,
-     supportsBots: false,
-     accentColor: '#2979FF',
-     controllerLayout: 'dual-stick',
-     badgeText: '2–4 JUGADORES',
-   }
-   ```
-
-2. **Implementa la sesión autoritativa en el servidor** (`server/src/games/mi-juego/index.ts`) siguiendo las interfaces `GameModule` / `IGameSession` de [`server/src/games/types.ts`](server/src/games/types.ts), y regístrala en [`server/src/games/index.ts`](server/src/games/index.ts).
-
-3. **Crea las vistas de TV y mando** en `client/src/games/mi-juego/` y conéctalas en:
-   - [`client/src/views/TvShell.tsx`](client/src/views/TvShell.tsx) (vista principal en la Smart TV).
-   - [`client/src/views/controller/ControllerView.tsx`](client/src/views/controller/ControllerView.tsx) (mando táctil en el móvil).
-
-El emparejamiento por QR, el código de sala, la navegación del menú `3×3` y el regreso al hub se reutilizan automáticamente.
-
----
-
 ## Licencia
 
 Distribuido bajo licencia **MIT**. Consulta el archivo [LICENSE](LICENSE) para más detalles.
