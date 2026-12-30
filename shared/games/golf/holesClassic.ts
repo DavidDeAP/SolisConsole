@@ -1,0 +1,372 @@
+import type { GolfHoleDef, GolfWallSegment } from './types.js';
+
+const DEFAULT_WALL_RESTITUTION = 0.82;
+
+export function makeRectWalls(
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  style: GolfWallSegment['style'] = 'wood',
+  restitution = DEFAULT_WALL_RESTITUTION,
+): GolfWallSegment[] {
+  return [
+    { x1: x, y1: y, x2: x + w, y2: y, style, restitution },
+    { x1: x + w, y1: y, x2: x + w, y2: y + h, style, restitution },
+    { x1: x + w, y1: y + h, x2: x, y2: y + h, style, restitution },
+    { x1: x, y1: y + h, x2: x, y2: y, style, restitution },
+  ];
+}
+
+export function makeBoxFairway(x: number, y: number, w: number, h: number) {
+  return [{ points: [{ x, y }, { x: x + w, y }, { x: x + w, y: y + h }, { x, y: y + h }] }];
+}
+
+/**
+ * 15 hoyos clásicos originales (5 Fáciles, 5 Medios, 5 Difíciles),
+ * enriquecidos con Cajas Misteriosas en ubicaciones seguras y tentadoras.
+ */
+export const GOLF_HOLES_CLASSIC: GolfHoleDef[] = [
+  // ===================== NIVEL 1 — FÁCILES (5) =====================
+  {
+    id: 'easy-1-pradera',
+    number: 1,
+    name: 'Pradera del Sol',
+    difficulty: 'Fácil',
+    par: 2,
+    tee: { x: 205, y: 360 },
+    cup: { x: 1060, y: 360 },
+    fairway: makeBoxFairway(115, 195, 1050, 330),
+    walls: [
+      ...makeRectWalls(115, 195, 1050, 330, 'wood'),
+      { x1: 540, y1: 195, x2: 640, y2: 260, style: 'stone', restitution: 0.85 },
+      { x1: 640, y1: 260, x2: 740, y2: 195, style: 'stone', restitution: 0.85 },
+      { x1: 540, y1: 525, x2: 640, y2: 460, style: 'stone', restitution: 0.85 },
+      { x1: 640, y1: 460, x2: 740, y2: 525, style: 'stone', restitution: 0.85 },
+    ],
+    mysteryBoxes: [{ id: 'e1-mb1', x: 640, y: 360 }],
+  },
+  {
+    id: 'easy-2-esquina',
+    number: 2,
+    name: 'Esquina Dorada',
+    difficulty: 'Fácil',
+    par: 2,
+    tee: { x: 210, y: 515 },
+    cup: { x: 1030, y: 205 },
+    fairway: [
+      {
+        points: [
+          { x: 120, y: 390 },
+          { x: 640, y: 390 },
+          { x: 640, y: 115 },
+          { x: 1160, y: 115 },
+          { x: 1160, y: 345 },
+          { x: 760, y: 610 },
+          { x: 120, y: 610 },
+        ],
+      },
+    ],
+    walls: [
+      { x1: 120, y1: 390, x2: 640, y2: 390, style: 'wood' },
+      { x1: 640, y1: 390, x2: 640, y2: 115, style: 'wood' },
+      { x1: 640, y1: 115, x2: 1160, y2: 115, style: 'wood' },
+      { x1: 1160, y1: 115, x2: 1160, y2: 345, style: 'wood' },
+      { x1: 1160, y1: 345, x2: 760, y2: 610, style: 'wood' },
+      { x1: 760, y1: 610, x2: 120, y2: 610, style: 'wood' },
+      { x1: 120, y1: 610, x2: 120, y2: 390, style: 'wood' },
+    ],
+    sand: [{ id: 'e2-s1', x: 430, y: 495, w: 165, h: 95 }],
+    mysteryBoxes: [{ id: 'e2-mb1', x: 750, y: 265 }],
+  },
+  {
+    id: 'easy-3-doble-rebote',
+    number: 3,
+    name: 'Doble Rebote',
+    difficulty: 'Fácil',
+    par: 3,
+    tee: { x: 190, y: 360 },
+    cup: { x: 1080, y: 360 },
+    fairway: makeBoxFairway(115, 165, 1050, 390),
+    walls: [
+      ...makeRectWalls(115, 165, 1050, 390, 'wood'),
+      { x1: 115, y1: 235, x2: 185, y2: 165, style: 'wood' },
+      { x1: 1095, y1: 165, x2: 1165, y2: 235, style: 'wood' },
+      { x1: 115, y1: 485, x2: 185, y2: 555, style: 'wood' },
+      { x1: 1095, y1: 555, x2: 1165, y2: 485, style: 'wood' },
+    ],
+    bumpers: [
+      { id: 'e3-b1', x: 520, y: 270, radius: 28, restitution: 1.28 },
+      { id: 'e3-b2', x: 760, y: 450, radius: 28, restitution: 1.28 },
+    ],
+    mysteryBoxes: [{ id: 'e3-mb1', x: 640, y: 360 }],
+  },
+  {
+    id: 'easy-4-jardin',
+    number: 4,
+    name: 'El Jardín',
+    difficulty: 'Fácil',
+    par: 3,
+    tee: { x: 195, y: 360 },
+    cup: { x: 1075, y: 360 },
+    fairway: makeBoxFairway(115, 145, 1050, 430),
+    walls: [
+      ...makeRectWalls(115, 145, 1050, 430, 'wood'),
+      ...makeRectWalls(545, 265, 190, 190, 'stone'),
+    ],
+    sand: [{ id: 'e4-s1', x: 830, y: 285, w: 110, h: 150 }],
+    mysteryBoxes: [
+      { id: 'e4-mb1', x: 640, y: 205 },
+      { id: 'e4-mb2', x: 640, y: 515 },
+    ],
+  },
+  {
+    id: 'easy-5-puente',
+    number: 5,
+    name: 'Puente Tranquilo',
+    difficulty: 'Fácil',
+    par: 3,
+    tee: { x: 185, y: 360 },
+    cup: { x: 1085, y: 360 },
+    fairway: makeBoxFairway(115, 185, 1050, 350),
+    walls: [
+      ...makeRectWalls(115, 185, 1050, 350, 'wood'),
+      ...makeRectWalls(440, 185, 45, 105, 'stone'),
+      ...makeRectWalls(440, 430, 45, 105, 'stone'),
+    ],
+    slopes: [{ id: 'e5-sl1', x: 560, y: 250, w: 280, h: 220, angle: 0, strength: 220 }],
+    mysteryBoxes: [{ id: 'e5-mb1', x: 700, y: 360 }],
+  },
+
+  // ===================== NIVEL 2 — MEDIOS (5) =====================
+  {
+    id: 'med-1-rio',
+    number: 6,
+    name: 'Río Turquesa',
+    difficulty: 'Medio',
+    par: 3,
+    tee: { x: 190, y: 360 },
+    cup: { x: 1080, y: 360 },
+    fairway: makeBoxFairway(115, 135, 1050, 450),
+    walls: [
+      ...makeRectWalls(115, 135, 1050, 450, 'wood'),
+      { x1: 640, y1: 135, x2: 640, y2: 245, style: 'stone' },
+      { x1: 640, y1: 475, x2: 640, y2: 585, style: 'stone' },
+    ],
+    water: [
+      { id: 'm1-w1', x: 470, y: 155, w: 120, h: 155 },
+      { id: 'm1-w2', x: 470, y: 410, w: 120, h: 155 },
+    ],
+    sand: [{ id: 'm1-s1', x: 850, y: 270, w: 90, h: 180 }],
+    mysteryBoxes: [{ id: 'm1-mb1', x: 740, y: 235 }],
+  },
+  {
+    id: 'med-2-hielo',
+    number: 7,
+    name: 'Pista Helada',
+    difficulty: 'Medio',
+    par: 3,
+    tee: { x: 190, y: 360 },
+    cup: { x: 1070, y: 235 },
+    fairway: makeBoxFairway(115, 135, 1050, 450),
+    walls: [
+      ...makeRectWalls(115, 135, 1050, 450, 'wood'),
+      { x1: 930, y1: 585, x2: 1165, y2: 390, style: 'stone', restitution: 0.88 },
+      ...makeRectWalls(640, 135, 42, 180, 'stone'),
+    ],
+    ice: [{ id: 'm2-i1', x: 310, y: 185, w: 570, h: 350 }],
+    mysteryBoxes: [
+      { id: 'm2-mb1', x: 480, y: 255 },
+      { id: 'm2-mb2', x: 775, y: 455 },
+    ],
+  },
+  {
+    id: 'med-3-turbo',
+    number: 8,
+    name: 'Cañón Turbo',
+    difficulty: 'Medio',
+    par: 3,
+    tee: { x: 190, y: 500 },
+    cup: { x: 1070, y: 215 },
+    fairway: makeBoxFairway(115, 125, 1050, 470),
+    walls: [
+      ...makeRectWalls(115, 125, 1050, 470, 'wood'),
+      ...makeRectWalls(115, 360, 560, 42, 'stone'),
+      ...makeRectWalls(675, 290, 42, 185, 'stone'),
+    ],
+    boosts: [
+      { id: 'm3-b1', x: 320, y: 465, w: 220, h: 75, angle: 0, strength: 1350 },
+      { id: 'm3-b2', x: 785, y: 360, w: 75, h: 170, angle: -Math.PI / 2, strength: 1300 },
+    ],
+    sand: [{ id: 'm3-s1', x: 935, y: 390, w: 150, h: 120 }],
+    mysteryBoxes: [{ id: 'm3-mb1', x: 822, y: 215 }],
+  },
+  {
+    id: 'med-4-molino',
+    number: 9,
+    name: 'Molino de Piedra',
+    difficulty: 'Medio',
+    par: 4,
+    tee: { x: 190, y: 360 },
+    cup: { x: 1075, y: 360 },
+    fairway: makeBoxFairway(115, 135, 1050, 450),
+    walls: [
+      ...makeRectWalls(115, 135, 1050, 450, 'wood'),
+      ...makeRectWalls(760, 135, 40, 110, 'stone'),
+      ...makeRectWalls(760, 475, 40, 110, 'stone'),
+    ],
+    movingWalls: [
+      { id: 'm4-mw1', ax: 615, ay: 220, bx: 615, by: 500, w: 36, h: 125, speed: 1.45, phase: 0 },
+    ],
+    bumpers: [{ id: 'm4-bp1', x: 915, y: 245, radius: 26, restitution: 1.3 }],
+    mysteryBoxes: [{ id: 'm4-mb1', x: 430, y: 240 }],
+  },
+  {
+    id: 'med-5-bifurcacion',
+    number: 10,
+    name: 'Bifurcación Real',
+    difficulty: 'Medio',
+    par: 4,
+    tee: { x: 190, y: 360 },
+    cup: { x: 1080, y: 360 },
+    fairway: makeBoxFairway(115, 125, 1050, 470),
+    walls: [
+      ...makeRectWalls(115, 125, 1050, 470, 'wood'),
+      ...makeRectWalls(435, 290, 380, 140, 'stone'),
+    ],
+    sand: [{ id: 'm5-s1', x: 520, y: 455, w: 210, h: 115 }],
+    boosts: [{ id: 'm5-b1', x: 470, y: 165, w: 260, h: 75, angle: 0, strength: 1380 }],
+    bumpers: [{ id: 'm5-bp1', x: 900, y: 215, radius: 25, restitution: 1.35 }],
+    mysteryBoxes: [
+      { id: 'm5-mb1', x: 325, y: 210 },
+      { id: 'm5-mb2', x: 325, y: 505 },
+    ],
+  },
+
+  // ===================== NIVEL 3 — DIFÍCILES (5) =====================
+  {
+    id: 'hard-1-salto',
+    number: 11,
+    name: 'Salto Cuántico',
+    difficulty: 'Difícil',
+    par: 4,
+    tee: { x: 195, y: 360 },
+    cup: { x: 1065, y: 360 },
+    fairway: makeBoxFairway(115, 130, 1050, 460),
+    walls: [
+      ...makeRectWalls(115, 130, 1050, 460, 'wood'),
+      { x1: 640, y1: 130, x2: 640, y2: 590, style: 'stone' },
+    ],
+    portals: [
+      { id: 'h1-pa', pairId: 'alpha', x: 500, y: 230, radius: 26, color: '#9C27B0' },
+      { id: 'h1-pb', pairId: 'alpha', x: 785, y: 485, radius: 26, color: '#9C27B0' },
+    ],
+    bumpers: [
+      { id: 'h1-b1', x: 440, y: 450, radius: 30, restitution: 1.35 },
+      { id: 'h1-b2', x: 905, y: 265, radius: 28, restitution: 1.35 },
+    ],
+    sand: [{ id: 'h1-s1', x: 860, y: 420, w: 150, h: 120 }],
+    mysteryBoxes: [{ id: 'h1-mb1', x: 790, y: 225 }],
+  },
+  {
+    id: 'hard-2-pinball',
+    number: 12,
+    name: 'Fortaleza Pinball',
+    difficulty: 'Difícil',
+    par: 4,
+    tee: { x: 190, y: 360 },
+    cup: { x: 1085, y: 360 },
+    fairway: makeBoxFairway(115, 120, 1050, 480),
+    walls: makeRectWalls(115, 120, 1050, 480, 'wood'),
+    ice: [{ id: 'h2-i1', x: 320, y: 155, w: 630, h: 410 }],
+    water: [
+      { id: 'h2-w1', x: 465, y: 130, w: 340, h: 68 },
+      { id: 'h2-w2', x: 465, y: 522, w: 340, h: 68 },
+    ],
+    bumpers: [
+      { id: 'h2-b1', x: 480, y: 295, radius: 30, restitution: 1.38 },
+      { id: 'h2-b2', x: 480, y: 425, radius: 30, restitution: 1.38 },
+      { id: 'h2-b3', x: 750, y: 295, radius: 30, restitution: 1.38 },
+      { id: 'h2-b4', x: 750, y: 425, radius: 30, restitution: 1.38 },
+    ],
+    mysteryBoxes: [{ id: 'h2-mb1', x: 615, y: 360 }],
+  },
+  {
+    id: 'hard-3-laberinto',
+    number: 13,
+    name: 'Laberinto Deslizante',
+    difficulty: 'Difícil',
+    par: 5,
+    tee: { x: 190, y: 510 },
+    cup: { x: 1080, y: 215 },
+    fairway: makeBoxFairway(115, 120, 1050, 480),
+    walls: [
+      ...makeRectWalls(115, 120, 1050, 480, 'wood'),
+      ...makeRectWalls(345, 315, 210, 42, 'stone'),
+      ...makeRectWalls(725, 365, 210, 42, 'stone'),
+    ],
+    movingWalls: [
+      { id: 'h3-mw1', ax: 470, ay: 205, bx: 470, by: 510, w: 34, h: 115, speed: 1.75, phase: 0 },
+      { id: 'h3-mw2', ax: 810, ay: 205, bx: 810, by: 510, w: 34, h: 115, speed: 1.75, phase: Math.PI },
+    ],
+    slopes: [{ id: 'h3-sl1', x: 560, y: 150, w: 190, h: 420, angle: Math.PI / 2, strength: 200 }],
+    sand: [{ id: 'h3-s1', x: 930, y: 430, w: 170, h: 110 }],
+    mysteryBoxes: [
+      { id: 'h3-mb1', x: 250, y: 225 },
+      { id: 'h3-mb2', x: 640, y: 360 },
+    ],
+  },
+  {
+    id: 'hard-4-archipielago',
+    number: 14,
+    name: 'Archipiélago Extremo',
+    difficulty: 'Difícil',
+    par: 5,
+    tee: { x: 195, y: 360 },
+    cup: { x: 1075, y: 360 },
+    fairway: makeBoxFairway(115, 120, 1050, 480),
+    walls: makeRectWalls(115, 120, 1050, 480, 'wood'),
+    water: [
+      { id: 'h4-w1', x: 350, y: 130, w: 220, h: 190 },
+      { id: 'h4-w2', x: 350, y: 400, w: 220, h: 190 },
+      { id: 'h4-w3', x: 710, y: 130, w: 210, h: 460 },
+    ],
+    portals: [
+      { id: 'h4-pa', pairId: 'beta', x: 640, y: 205, radius: 26, color: '#00B8D4' },
+      { id: 'h4-pb', pairId: 'beta', x: 985, y: 505, radius: 26, color: '#00B8D4' },
+    ],
+    boosts: [{ id: 'h4-b1', x: 335, y: 325, w: 250, h: 70, angle: 0, strength: 1350 }],
+    mysteryBoxes: [{ id: 'h4-mb1', x: 640, y: 495 }],
+  },
+  {
+    id: 'hard-5-gran-final',
+    number: 15,
+    name: 'Gran Final Solis',
+    difficulty: 'Difícil',
+    par: 5,
+    tee: { x: 185, y: 360 },
+    cup: { x: 1090, y: 360 },
+    fairway: makeBoxFairway(115, 120, 1050, 480),
+    walls: [
+      ...makeRectWalls(115, 120, 1050, 480, 'wood'),
+      ...makeRectWalls(620, 290, 44, 140, 'stone'),
+    ],
+    ice: [{ id: 'h5-i1', x: 290, y: 150, w: 260, h: 180 }],
+    sand: [{ id: 'h5-s1', x: 290, y: 410, w: 260, h: 140 }],
+    boosts: [{ id: 'h5-bo1', x: 330, y: 330, w: 195, h: 62, angle: 0, strength: 1400 }],
+    water: [{ id: 'h5-w1', x: 760, y: 130, w: 170, h: 135 }],
+    slopes: [{ id: 'h5-sl1', x: 730, y: 420, w: 230, h: 140, angle: -Math.PI / 2, strength: 210 }],
+    movingWalls: [
+      { id: 'h5-mw1', ax: 715, ay: 270, bx: 715, by: 450, w: 32, h: 95, speed: 1.85, phase: 0.6 },
+    ],
+    bumpers: [{ id: 'h5-bp1', x: 935, y: 360, radius: 26, restitution: 1.38 }],
+    portals: [
+      { id: 'h5-pa', pairId: 'gamma', x: 545, y: 205, radius: 24, color: '#FF4D3D' },
+      { id: 'h5-pb', pairId: 'gamma', x: 970, y: 185, radius: 24, color: '#FF4D3D' },
+    ],
+    mysteryBoxes: [
+      { id: 'h5-mb1', x: 642, y: 210 },
+      { id: 'h5-mb2', x: 642, y: 505 },
+    ],
+  },
+];

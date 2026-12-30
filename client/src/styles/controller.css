@@ -1,0 +1,609 @@
+/* =====================================================================
+   LANDSCAPE HANDHELD CONTROLLER — BRAWL STARS / SWITCH LITE ERGONOMICS
+   ===================================================================== */
+
+.pad-shell {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1cb2c0 0%, #12859f 100%);
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  padding:
+    max(10px, env(safe-area-inset-top))
+    max(14px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom))
+    max(14px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+}
+
+/* ----- Rotate Portrait Warning (only touch/narrow portrait screens) ----- */
+.rotate-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: linear-gradient(180deg, #1cb2c0 0%, #12859f 100%);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 28px;
+  text-align: center;
+}
+
+.rotate-card {
+  background: var(--cream);
+  border: var(--border-thick);
+  border-radius: 26px;
+  box-shadow: var(--shadow-toy-lg);
+  padding: 28px 24px;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.rotate-card h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.rotate-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+@media (orientation: portrait) and (pointer: coarse) and (max-width: 680px) {
+  .rotate-overlay--active {
+    display: flex;
+  }
+}
+
+/* ----- Join Screen ----- */
+.pad-join {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+
+.pad-join-card {
+  width: min(440px, 100%);
+  background: var(--cream);
+  border: var(--border-thick);
+  border-radius: 28px;
+  box-shadow: var(--shadow-toy-lg);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pad-join-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pad-join-card h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.pad-room-chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: var(--gold);
+  border: 2.5px solid var(--ink);
+  letter-spacing: 0.14em;
+}
+
+.pad-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pad-field label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+
+.pad-input {
+  height: 46px;
+  border-radius: 14px;
+  border: var(--border-med);
+  background: #fff;
+  padding: 0 14px;
+  font-size: 16px;
+  font-weight: 600;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.pad-input--code {
+  font-family: var(--font-mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-align: center;
+  font-size: 20px;
+}
+
+.pad-error {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2.5px solid var(--ink);
+  background: #ffd3cc;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ----- Lobby Ready Handheld ----- */
+.pad-lobby {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 16px;
+  align-items: center;
+  max-width: 820px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.pad-profile-card {
+  background: var(--cream);
+  border: var(--border-thick);
+  border-radius: 26px;
+  box-shadow: var(--shadow-toy);
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pad-lobby-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pad-lobby-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ----- Active Dual-Stick Controller ----- */
+.pad-hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 10;
+}
+
+.pad-status-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--cream);
+  border: var(--border-med);
+  border-radius: 16px;
+  box-shadow: 0 3px 0 var(--ink);
+  padding: 6px 12px;
+}
+
+.pad-slot-pill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+}
+
+.pad-hp-track {
+  position: relative;
+  width: clamp(92px, 18vw, 170px);
+  height: 16px;
+  border-radius: 999px;
+  background: #2c283d;
+  border: 2.5px solid var(--ink);
+  overflow: hidden;
+}
+
+.pad-hp-fill {
+  height: 100%;
+  transition: width 120ms ease;
+}
+
+.pad-hp-shield {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  background: rgba(56, 212, 255, 0.72);
+}
+
+.pad-hp-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 34px;
+}
+
+.pad-weapon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--cream);
+  border: var(--border-med);
+  border-radius: 16px;
+  box-shadow: 0 3px 0 var(--ink);
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pad-ammo-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.pad-controls-deck {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.pad-center-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.pad-alive-badge {
+  background: rgba(255, 249, 237, 0.9);
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pad-pc-hint {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: #e2fbff;
+  text-align: center;
+  line-height: 1.45;
+  background: rgba(30, 27, 46, 0.45);
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+
+/* ----- Virtual Joysticks ----- */
+.joystick-zone {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  touch-action: none;
+}
+
+.joystick-base {
+  position: relative;
+  width: clamp(134px, 24vh, 174px);
+  height: clamp(134px, 24vh, 174px);
+  border-radius: 50%;
+  background: rgba(255, 249, 237, 0.28);
+  border: 4px solid rgba(30, 27, 46, 0.72);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 5px 0 rgba(30, 27, 46, 0.14);
+}
+
+.joystick-zone--active .joystick-base {
+  background: rgba(255, 249, 237, 0.44);
+}
+
+.joystick-cross {
+  width: 58%;
+  height: 58%;
+  border-radius: 50%;
+  border: 2.5px dashed rgba(30, 27, 46, 0.24);
+  pointer-events: none;
+}
+
+.joystick-knob {
+  position: absolute;
+  width: clamp(56px, 10vh, 72px);
+  height: clamp(56px, 10vh, 72px);
+  border-radius: 50%;
+  border: 4px solid var(--ink);
+  box-shadow: 0 5px 0 rgba(30, 27, 46, 0.42);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.joystick-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e8fcff;
+  text-shadow: 0 2px 0 rgba(30, 27, 46, 0.65);
+}
+
+/* ----- Right Side Cluster (Aim Joystick + Action Buttons) ----- */
+.pad-right-cluster {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.pad-action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+}
+
+.pad-circle-btn {
+  position: relative;
+  width: clamp(64px, 11.5vh, 78px);
+  height: clamp(64px, 11.5vh, 78px);
+  border-radius: 50%;
+  border: 3.5px solid var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+  background: var(--cream);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 9px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: transform 80ms ease, box-shadow 80ms ease;
+}
+
+.pad-circle-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.pad-circle-btn--pickup {
+  opacity: 0.42;
+}
+
+.pad-circle-btn--pickup-glow {
+  opacity: 1;
+  background: #ffe066;
+  animation: pickupPulse 0.75s infinite alternate;
+}
+
+@keyframes pickupPulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.09);
+  }
+}
+
+.pad-circle-btn--super-ready {
+  background: #ffcf33;
+  color: var(--ink);
+  animation: pickupPulse 0.65s infinite alternate;
+}
+
+.pad-ring-svg {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  pointer-events: none;
+  transform: rotate(-90deg);
+}
+
+/* ----- Spectator / Victory Card on Controller ----- */
+.pad-overlay-card {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+
+.pad-result-box {
+  background: var(--cream);
+  border: var(--border-thick);
+  border-radius: 26px;
+  box-shadow: var(--shadow-toy-lg);
+  padding: 20px 26px;
+  width: min(500px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.pad-result-box h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.pad-result-stats {
+  display: flex;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* =====================================================================
+   HUB 3×3 CONTROLLER (HORIZONTAL D-PAD FOR P1 & GUEST PANEL FOR P2–P4)
+   ===================================================================== */
+
+.pad-hub-host {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  max-width: 860px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.hub-dpad-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hub-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 58px);
+  grid-template-rows: repeat(3, 58px);
+  gap: 6px;
+}
+
+.hub-dpad-btn {
+  border-radius: 16px;
+  border: 3.5px solid var(--ink);
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+  display: grid;
+  place-items: center;
+  transition: transform 70ms ease, box-shadow 70ms ease;
+}
+
+.hub-dpad-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink);
+  background: var(--gold);
+}
+
+.hub-dpad-btn--up { grid-column: 2; grid-row: 1; }
+.hub-dpad-btn--left { grid-column: 1; grid-row: 2; }
+.hub-dpad-center {
+  grid-column: 2;
+  grid-row: 2;
+  border-radius: 14px;
+  background: rgba(30, 27, 46, 0.25);
+  border: 2.5px dashed rgba(30, 27, 46, 0.35);
+}
+.hub-dpad-btn--right { grid-column: 3; grid-row: 2; }
+.hub-dpad-btn--down { grid-column: 2; grid-row: 3; }
+
+.pad-hub-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.pad-hub-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 24px);
+  grid-template-rows: repeat(3, 18px);
+  gap: 5px;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(30, 27, 46, 0.28);
+  border: 2.5px solid var(--ink);
+}
+
+.pad-hub-mini-cell {
+  border-radius: 5px;
+  border: 2px solid var(--ink);
+  background: rgba(255, 249, 237, 0.45);
+}
+
+.pad-hub-mini-cell--playable {
+  background: #fff;
+}
+
+.pad-hub-mini-cell--active {
+  transform: scale(1.14);
+}
+
+.pad-hub-selected-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pad-hub-confirm-zone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pad-hub-select-btn {
+  width: min(196px, 90%);
+  height: clamp(118px, 24vh, 152px);
+  border-radius: 28px;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pad-hub-guest-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pad-hub-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: 22px;
+  border: var(--border-thick);
+  background: var(--cream);
+  box-shadow: var(--shadow-toy);
+}

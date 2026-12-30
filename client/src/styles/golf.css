@@ -1,0 +1,1094 @@
+/* =====================================================================
+   SOLIS PUTT — MINIGOLF 2D (FASE 1)
+   ===================================================================== */
+
+.golf-lobby-screen {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  padding: clamp(16px, 2.4vh, 30px) var(--tv-safe-x);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.2), transparent 36%),
+    linear-gradient(180deg, #2cc26e 0%, #1c8a52 100%);
+  user-select: none;
+}
+
+.golf-lobby-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.golf-players-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.golf-player-slot {
+  background: #fffdf7;
+  border: var(--border-thick);
+  border-radius: 22px;
+  box-shadow: 0 6px 0 var(--ink);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.golf-player-slot--empty {
+  background: rgba(255, 253, 247, 0.4);
+  border-style: dashed;
+  box-shadow: none;
+  justify-content: center;
+  color: rgba(30, 27, 46, 0.5);
+  font-weight: 700;
+}
+
+.golf-ball-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  flex-shrink: 0;
+}
+
+.golf-player-slot__name {
+  font-size: 20px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.golf-play-screen {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.golf-canvas-host {
+  position: absolute;
+  inset: 0;
+}
+
+.golf-hud-top {
+  position: absolute;
+  top: var(--tv-safe-y);
+  left: var(--tv-safe-x);
+  right: var(--tv-safe-x);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.golf-hole-banner {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.golf-hole-banner span {
+  background: #ffe066;
+  border: 5px solid var(--ink);
+  box-shadow: 0 10px 0 var(--ink);
+  border-radius: 26px;
+  padding: 18px 38px;
+  font-size: clamp(28px, 3.6vw, 48px);
+  font-weight: 700;
+}
+
+/* =====================================================================
+   SLINGSHOT MOBILE CONTROLLER (VERTICAL, TOUCH-ACTION NONE)
+   ===================================================================== */
+
+.golf-ctrl-shell {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #2cc26e 0%, #197a49 100%);
+  padding:
+    max(12px, env(safe-area-inset-top))
+    max(14px, env(safe-area-inset-right))
+    max(14px, env(safe-area-inset-bottom))
+    max(14px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.slingshot-layout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 460px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.slingshot-hud-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 20px;
+  background: #fffdf7;
+  border: var(--border-med);
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.slingshot-pad {
+  position: relative;
+  flex: 1;
+  min-height: 260px;
+  border-radius: 30px;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.22) 0%, rgba(20, 88, 52, 0.35) 100%);
+  border: 4px solid var(--ink);
+  box-shadow: inset 0 6px 0 rgba(30, 27, 46, 0.16);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+
+.slingshot-pad:active {
+  cursor: grabbing;
+}
+
+.sling-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 253, 247, 0.34);
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+}
+
+.sling-ring--100 { width: 296px; height: 296px; }
+.sling-ring--75  { width: 222px; height: 222px; }
+.sling-ring--50  { width: 148px; height: 148px; }
+.sling-ring--25  { width: 82px;  height: 82px; }
+
+.sling-mark {
+  margin-top: -8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: rgba(255, 253, 247, 0.72);
+  letter-spacing: 0.08em;
+}
+
+.sling-deadzone {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 253, 247, 0.45);
+  background: rgba(30, 27, 46, 0.16);
+  pointer-events: none;
+}
+
+.sling-deadzone--cancel {
+  border-color: #ff4d3d;
+  background: rgba(255, 77, 61, 0.28);
+}
+
+.sling-band {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 8px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  transform-origin: 0% 50%;
+  margin-top: -4px;
+  pointer-events: none;
+}
+
+.sling-dir-arrow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 8px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  transform-origin: 0% 50%;
+  margin-top: -4px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.sling-ball {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 4px solid var(--ink);
+  box-shadow: 0 5px 0 rgba(30, 27, 46, 0.42), inset -5px -6px 0 rgba(0, 0, 0, 0.16), inset 6px 6px 0 rgba(255, 255, 255, 0.42);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.sling-caption {
+  position: absolute;
+  bottom: 16px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fffdf7;
+  text-shadow: 0 2px 0 rgba(30, 27, 46, 0.65);
+}
+
+.sling-power-pill,
+.sling-cancel-pill {
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 2.5px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-shadow: none;
+}
+
+.sling-cancel-pill {
+  background: #fffdf7;
+  color: #d50000;
+}
+
+.sling-meter-track {
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(30, 27, 46, 0.45);
+  border: 3px solid var(--ink);
+  overflow: hidden;
+}
+
+.sling-meter-fill {
+  height: 100%;
+  transition: width 40ms linear;
+}
+
+.golf-rolling-ball {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 4px solid var(--ink);
+  animation: golfBounce 0.55s infinite alternate ease-in-out;
+}
+
+@keyframes golfBounce {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-10px) scale(1.06); }
+}
+
+.golf-wait-stats {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.golf-wait-stats div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 6px;
+  border-radius: 14px;
+  background: var(--sand);
+  border: 2.5px solid var(--ink);
+}
+
+.golf-wait-stats .mono {
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+.golf-wait-stats strong {
+  font-size: 22px;
+}
+
+/* ----- Fase 3 TV HUD badges & turn toast ----- */
+.golf-diff-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+}
+
+.golf-diff--easy { background: #b8f5cf; color: #0b6633; }
+.golf-diff--med  { background: #ffe58f; color: #704900; }
+.golf-diff--hard { background: #ffb8b0; color: #8c170b; }
+
+.golf-next-queue {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--cream);
+  border: var(--border-med);
+  box-shadow: var(--shadow-toy-sm);
+}
+
+.golf-turn-toast-wrap {
+  position: absolute;
+  top: 72px;
+  left: 0;
+  right: 0;
+  z-index: 12;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.golf-turn-toast {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 8px 24px;
+  border-radius: 999px;
+  border: 3.5px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  text-shadow: 0 2px 0 rgba(30, 27, 46, 0.45);
+  animation: countPop 260ms var(--ease-pop) forwards;
+}
+
+/* =====================================================================
+   FASE 5 — SCORECARD & PODIO FINAL (10-FOOT UI, OVERSCAN SAFE)
+   ===================================================================== */
+
+.golf-overlay-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  padding: var(--tv-safe-y) var(--tv-safe-x);
+  display: grid;
+  place-items: center;
+  background: rgba(20, 42, 32, 0.56);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+}
+
+.golf-scorecard {
+  width: min(1140px, 100%);
+  max-height: 100%;
+  background: #fffdf7;
+  border: 5px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 0 12px 0 var(--ink);
+  padding: clamp(18px, 2.5vh, 28px) clamp(20px, 2.6vw, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: countPop 240ms var(--ease-pop) forwards;
+}
+
+.golf-scorecard-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.golf-scorecard-title {
+  margin: 0;
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.golf-scorecard-sub {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.golf-score-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.score-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+}
+
+.golf-scorecard-table-wrap {
+  overflow-x: auto;
+}
+
+.golf-score-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 6px;
+}
+
+.golf-score-table th {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  padding: 4px 8px;
+  text-align: center;
+}
+
+.golf-score-table th.col-player,
+.golf-score-table td.col-player {
+  text-align: left;
+}
+
+.col-hole small {
+  display: block;
+  font-size: 9px;
+  opacity: 0.72;
+}
+
+.golf-score-table tbody tr {
+  background: #f6efe0;
+}
+
+.golf-score-table tbody tr.golf-score-row--lead {
+  background: #fff1b8;
+}
+
+.golf-score-table td {
+  padding: 8px 10px;
+  text-align: center;
+  border-top: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+}
+
+.golf-score-table td:first-child {
+  border-left: 2.5px solid var(--ink);
+  border-top-left-radius: 14px;
+  border-bottom-left-radius: 14px;
+  font-weight: 700;
+}
+
+.golf-score-table td:last-child {
+  border-right: 2.5px solid var(--ink);
+  border-top-right-radius: 14px;
+  border-bottom-right-radius: 14px;
+}
+
+.golf-row-player {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.golf-row-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  flex-shrink: 0;
+}
+
+.golf-row-name {
+  white-space: nowrap;
+}
+
+.golf-bot-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #e2e8f0;
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+}
+
+.score-cell {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 7px;
+  border-radius: 9px;
+  border: 2px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.score-cell--ace    { background: #ffd43b; color: #1e1b2e; }
+.score-cell--birdie { background: #6ee7b7; color: #064e3b; }
+.score-cell--par    { background: #fffdf7; color: #1e1b2e; }
+.score-cell--bogey  { background: #ffb8b0; color: #7f1d1d; }
+
+.golf-total-num {
+  font-size: 20px;
+  font-weight: 800;
+  margin-right: 6px;
+}
+
+.golf-total-diff {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.golf-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: #e5dec9;
+  border: 2.5px solid var(--ink);
+  overflow: hidden;
+}
+
+.golf-progress-fill {
+  height: 100%;
+  background: #00c853;
+  transition: width 120ms linear;
+}
+
+/* ----- Podio final + confeti geométrico ----- */
+.golf-podium-backdrop {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 224, 102, 0.32), transparent 52%),
+    rgba(20, 42, 32, 0.72);
+}
+
+.golf-confetti-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.golf-confetti {
+  position: absolute;
+  top: -24px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ink);
+  opacity: 0.92;
+  animation-name: golfConfettiFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.golf-confetti--circle  { border-radius: 50%; width: 12px; height: 12px; }
+.golf-confetti--diamond { border-radius: 3px; width: 12px; height: 12px; }
+.golf-confetti--rect    { border-radius: 2px; width: 16px; height: 8px; }
+
+@keyframes golfConfettiFall {
+  0%   { transform: translateY(-24px) rotate(0deg); opacity: 0.95; }
+  85%  { opacity: 0.95; }
+  100% { transform: translateY(108vh) rotate(520deg); opacity: 0; }
+}
+
+.golf-podium-card {
+  position: relative;
+  z-index: 2;
+  width: min(1160px, 100%);
+  max-height: 100%;
+  background: #fffdf7;
+  border: 5px solid var(--ink);
+  border-radius: 30px;
+  box-shadow: 0 12px 0 var(--ink);
+  padding: clamp(18px, 2.4vh, 26px) clamp(20px, 2.6vw, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: countPop 280ms var(--ease-pop) forwards;
+}
+
+.golf-podium-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.golf-podium-actions-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.golf-podium-stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(14px, 2.2vw, 28px);
+  padding-top: 18px;
+}
+
+.golf-pedestal {
+  width: min(240px, 28vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: golfRise 420ms var(--ease-pop) both;
+}
+
+.golf-pedestal--first  { animation-delay: 80ms; }
+.golf-pedestal--second { animation-delay: 200ms; }
+.golf-pedestal--third  { animation-delay: 300ms; }
+
+@keyframes golfRise {
+  from { transform: translateY(36px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+.golf-pedestal-ball {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 4px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink), inset -6px -7px 0 rgba(0, 0, 0, 0.16), inset 6px 6px 0 rgba(255, 255, 255, 0.36);
+  display: grid;
+  place-items: center;
+}
+
+.golf-pedestal--first .golf-pedestal-ball {
+  width: 74px;
+  height: 74px;
+}
+
+.golf-pedestal-crown {
+  position: absolute;
+  top: -24px;
+  display: grid;
+  place-items: center;
+}
+
+.golf-pedestal-rank {
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(30, 27, 46, 0.72);
+}
+
+.golf-pedestal-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 20px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.golf-pedestal-score {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.golf-pedestal-block {
+  width: 100%;
+  border: 4px solid var(--ink);
+  border-radius: 18px 18px 10px 10px;
+  box-shadow: 0 6px 0 var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.golf-pedestal--first  .golf-pedestal-block { height: 118px; background: linear-gradient(180deg, #ffe066, #ffb300); }
+.golf-pedestal--second .golf-pedestal-block { height: 88px;  background: linear-gradient(180deg, #f1f5f9, #cbd5e1); }
+.golf-pedestal--third  .golf-pedestal-block { height: 64px;  background: linear-gradient(180deg, #f5c99f, #cd7f32); }
+
+.golf-awards-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.golf-award-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: #f6efe0;
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.golf-award-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  flex-shrink: 0;
+}
+
+.golf-award-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.golf-award-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.golf-award-player {
+  font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.golf-rest-standings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.golf-rest-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #f6efe0;
+  border: 2.5px solid var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* =====================================================================
+   FASE 6 — CAJAS MISTERIOSAS, RULETA TV, VIENTO & SELECTOR DE OBJETIVO
+   ===================================================================== */
+
+.arcade-btn--purple {
+  background: #7e57c2;
+  color: #fffdf7;
+}
+
+.golf-active-mods-bar {
+  position: absolute;
+  bottom: var(--tv-safe-y);
+  left: var(--tv-safe-x);
+  z-index: 11;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.golf-wind-compass {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #0288d1;
+  color: #fffdf7;
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.golf-wind-arrow {
+  display: inline-block;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.golf-mod-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: #fffdf7;
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-shadow: 0 1.5px 0 rgba(30, 27, 46, 0.55);
+}
+
+.golf-mod-turns {
+  background: rgba(30, 27, 46, 0.45);
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 11px;
+}
+
+.golf-mod-toast-wrap {
+  position: absolute;
+  top: 122px;
+  left: 0;
+  right: 0;
+  z-index: 13;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.golf-mod-toast {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 26px;
+  border-radius: 20px;
+  color: #fffdf7;
+  border: 4px solid var(--ink);
+  box-shadow: 0 6px 0 var(--ink);
+  text-shadow: 0 2px 0 rgba(30, 27, 46, 0.45);
+  animation: countPop 260ms var(--ease-pop) forwards;
+}
+
+.golf-mod-toast strong { font-size: 20px; }
+.golf-mod-toast span   { font-size: 14px; font-weight: 600; }
+
+/* Ruleta en la TV */
+.golf-roulette-card {
+  width: min(680px, 100%);
+  background: #fffdf7;
+  border: 5px solid var(--ink);
+  border-radius: 30px;
+  box-shadow: 0 12px 0 var(--ink);
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: countPop 220ms var(--ease-pop) forwards;
+}
+
+.golf-roulette-card--landed {
+  box-shadow: 0 12px 0 var(--ink), 0 0 0 6px #ffe066;
+}
+
+.golf-roulette-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.golf-roulette-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #7e57c2;
+}
+
+.golf-roulette-title {
+  margin: 2px 0 0;
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 800;
+}
+
+.golf-roulette-reel {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px;
+  border-radius: 24px;
+  border: 4px solid var(--ink);
+  transition: background-color 120ms linear;
+}
+
+.golf-roulette-icon-box {
+  width: 84px;
+  height: 84px;
+  border-radius: 22px;
+  border: 4px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.golf-roulette-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.golf-roulette-badge {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  color: #fffdf7;
+  font-size: 11px;
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgba(30, 27, 46, 0.5);
+}
+
+.golf-roulette-name {
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.1;
+}
+
+.golf-roulette-desc {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* Tarjeta TV mientras un jugador elige víctima */
+.golf-target-tv-card {
+  width: min(560px, 100%);
+  background: #fffdf7;
+  border: 5px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 0 12px 0 var(--ink);
+  padding: 26px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.golf-target-tv-title {
+  margin: 0;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 800;
+}
+
+.golf-target-countdown {
+  font-size: 36px;
+  font-weight: 800;
+  color: #e53935;
+}
+
+/* Selector de objetivo en móvil */
+.golf-target-list {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.golf-target-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: #fffdf7;
+  border: 4px solid var(--ink);
+  box-shadow: 0 6px 0 var(--ink);
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.golf-target-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.golf-target-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  flex-shrink: 0;
+}
+
+.golf-target-name {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.golf-target-strokes {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* Banners de modificadores activos sobre el Slingshot móvil */
+.slingshot-mod-banners {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sling-mod-banner {
+  padding: 7px 12px;
+  border-radius: 14px;
+  border: 2.5px solid var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  color: #fffdf7;
+  text-shadow: 0 1px 0 rgba(30, 27, 46, 0.5);
+}
+
+.sling-mod-banner--invert { background: #c2185b; }
+.sling-mod-banner--half   { background: #d84315; }
+.sling-mod-banner--ghost  { background: #5c6bc0; }
+.sling-mod-banner--sticky { background: #6d4c41; }
