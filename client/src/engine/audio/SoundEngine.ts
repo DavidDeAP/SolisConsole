@@ -252,7 +252,7 @@ export class SoundEngine {
     });
   }
 
-  // ----- Audio procedural para Solis Putt -----
+  // ----- Audio procedural para Solis Golf -----
   public playGolfPutt(power = 0.5): void {
     const out = this.out();
     if (!out) return;

@@ -373,7 +373,7 @@ export function ControllerView() {
   const brawlerAvatarSlot = (slot && slot >= 1 && slot <= 4 ? slot : 1) as PlayerSlot;
   const isHost = Boolean(slot && room && slot === room.hostSlot);
 
-  // Si estamos en "Solis Putt", usamos el controlador de minigolf (vertical cómodo)
+  // Si estamos en "Solis Golf", usamos el controlador de minigolf (vertical cómodo)
   if (slot && room && mode === 'game' && activeGameId === 'golf' && socketRef.current) {
     return (
       <GolfControllerView

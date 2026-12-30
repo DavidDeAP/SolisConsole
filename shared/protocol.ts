@@ -180,7 +180,7 @@ export interface ClientToServerEvents {
   'impostor:seen': () => void;
   'impostor:host_action': (payload: ImpostorHostAction) => void;
 
-  // ----- Controles de Solis Putt (casilla 03) -----
+  // ----- Controles de Solis Golf (casilla 03) -----
   'golf:request_state': () => void;
   'golf:aim': (payload: { angle: number; power: number; active: boolean }) => void;
   'golf:map_preview': (payload: { active: boolean }) => void;

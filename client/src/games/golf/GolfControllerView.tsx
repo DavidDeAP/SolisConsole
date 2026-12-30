@@ -23,7 +23,7 @@ const MAX_PULL_PX = 148;
 const AIM_THROTTLE_MS = 33; // ~30 Hz
 
 /**
- * Mando móvil vertical "Slingshot / Pull-Back" para Solis Putt (Fase 2).
+ * Mando móvil vertical "Slingshot / Pull-Back" para Solis Golf (Fase 2).
  * - Toca en la pelota o en cualquier punto del tapete y arrastra hacia atrás.
  * - Devuélvelo al círculo central para cancelar el tiro sin consumir golpe.
  * - Funciona igual con dedo en móvil y con ratón en PC.

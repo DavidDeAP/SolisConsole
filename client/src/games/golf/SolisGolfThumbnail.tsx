@@ -1,8 +1,8 @@
 /**
- * Ilustración SVG a ancho completo para la casilla 03 ("Solis Putt").
+ * Ilustración SVG a ancho completo para la casilla 03 ("Solis Golf").
  * Green ondulado soleado, banderín bermellón y pelota trazando rebote discontinuo.
  */
-export function SolisPuttThumbnail() {
+export function SolisGolfThumbnail() {
   return (
     <svg
       viewBox="0 0 320 150"

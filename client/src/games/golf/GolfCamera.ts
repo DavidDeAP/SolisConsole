@@ -28,7 +28,7 @@ function easeInOutCubic(t: number): number {
 }
 
 /**
- * Cámara dinámica 2D para Solis Putt (60 fps, sin tirones):
+ * Cámara dinámica 2D para Solis Golf (60 fps, sin tirones):
  * - intro_flyover (~1.8 s): muestra el banderín y vuela hasta el tee.
  * - aim_frame: zoom intermedio cómodo + look-ahead en la dirección del slingshot.
  * - follow_ball: seguimiento con adelanto de velocidad y zoom-out si chocan varias pelotas.

@@ -9,7 +9,7 @@ import {
 } from '@shared/protocol';
 import { CrownIcon } from '@/engine/controller/GameIcons';
 import { ImpostorThumbnail } from '@/games/impostor/ImpostorThumbnail';
-import { SolisPuttThumbnail } from '@/games/golf/SolisPuttThumbnail';
+import { SolisGolfThumbnail } from '@/games/golf/SolisGolfThumbnail';
 
 interface TvHubGridProps {
   roomCode: string;
@@ -230,7 +230,7 @@ export function TvHubGrid({
                     {game.id === 'impostor' ? (
                       <ImpostorThumbnail />
                     ) : game.id === 'golf' ? (
-                      <SolisPuttThumbnail />
+                      <SolisGolfThumbnail />
                     ) : (
                       <SolisArenaThumbnail />
                     )}

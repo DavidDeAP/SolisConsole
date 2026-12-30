@@ -57,7 +57,7 @@ function addHumanJitter(shot: GolfShotPayload): GolfShotPayload {
 }
 
 /**
- * IA rápida y creíble para los bots de Solis Putt:
+ * IA rápida y creíble para los bots de Solis Golf:
  * 1. Si hay línea directa limpia al hoyo -> apunta con fuerza proporcional.
  * 2. Si hay muro o agua -> prueba portales (si existen) + batería de ángulos candidatos
  *    mediante simulación física rápida, penalizando agua y premiando cercanía al hoyo.

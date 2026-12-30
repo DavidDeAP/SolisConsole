@@ -29,7 +29,7 @@ Consola web de salón para **Smart TV** controlada desde los **móviles** median
 | :---: | :--- | :---: | :--- | :--- |
 | `01` | **Solis Arena** | 1–4 (con bots IA) | Doble joystick en horizontal | PvP Arena Brawler *top-down* con 4 armas, curaciones, tormenta y 5 mapas aleatorios. |
 | `02` | **El Impostor** | 3–20 | Vertical (privado) | Juego social de palabra secreta para jugar hablando en persona, reparto privado por socket sin filtrar roles y control de rondas desde el anfitrión. |
-| `03` | **Solis Putt** | 1–8 (con bots IA) | *Slingshot* en vertical | Minigolf 2D por turnos con física autoritativa de sub-pasos, cámara *following*, 30 hoyos (Fácil → Difícil) y Cajas Misteriosas con ruleta de 16 modificadores. |
+| `03` | **Solis Golf** | 1–8 (con bots IA) | *Slingshot* en vertical | Minigolf 2D por turnos con física autoritativa de sub-pasos, cámara *following*, 30 hoyos (Fácil → Difícil) y Cajas Misteriosas con ruleta de 16 modificadores. |
 
 ### 1. Solis Arena
 Brawler de supervivencia *top-down* con rotación de mapas tipo *bag* (no se repite el mismo mapa dos rondas seguidas), cajas destructibles, arbustos, 4 armas diferenciadas, curaciones y tormenta que cierra la arena. El servidor simula la partida a **40 Hz** y la TV interpola el renderizado en Canvas 2D.
@@ -41,7 +41,7 @@ Juego social diseñado para la sobremesa y el salón: cada jugador consulta su r
 
 - **Control de sala**: El anfitrión gestiona la configuración, el inicio de rondas, el paso de fase y la revancha sin desconectar al grupo.
 
-### 3. Solis Putt
+### 3. Solis Golf
 Minigolf 2D por turnos pensado para hasta 8 jugadores (humanos o bots IA). La simulación física dedicada corre en el servidor a **60 Hz con 6 sub-pasos** por *tick* para resolver colisiones precisas contra muros, obstáculos y hoyo.
 
 - **Experiencia TV + móvil**: Cámara suave que sigue la bola activa (*following*), control táctil tipo *slingshot* en vertical desde el móvil, **30 hoyos** progresivos (Fácil → Difícil) y **Cajas Misteriosas** con ruleta de **16 modificadores** que alteran cada tiro o ronda.

@@ -411,7 +411,7 @@ export class RoomManager {
     return this.toSnapshot(room);
   }
 
-  // ----- Eventos de Solis Putt (casilla 03, 60 Hz) -----
+  // ----- Eventos de Solis Golf (casilla 03, 60 Hz) -----
   public getGolfSnapshotForSocket(socketId: string): GolfSnapshot | null {
     const member = this.membership.get(socketId);
     if (!member) return null;

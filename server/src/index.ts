@@ -104,7 +104,7 @@ async function startServer(): Promise<void> {
     },
   });
 
-  // Bucle físico autoritativo dedicado de Solis Putt (60 Hz × 6 subpasos)
+  // Bucle físico autoritativo dedicado de Solis Golf (60 Hz × 6 subpasos)
   let lastGolfTickMs = performance.now();
   setInterval(() => {
     const now = performance.now();
@@ -226,7 +226,7 @@ async function startServer(): Promise<void> {
       rooms.handleImpostorHostAction(socket.id, payload);
     });
 
-    // ----- Solis Putt (casilla 03) -----
+    // ----- Solis Golf (casilla 03) -----
     socket.on('golf:request_state', () => {
       const golfSnap = rooms.getGolfSnapshotForSocket(socket.id);
       if (golfSnap) socket.emit('golf:snapshot', golfSnap);

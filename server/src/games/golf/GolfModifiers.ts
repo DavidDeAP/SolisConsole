@@ -91,7 +91,7 @@ function spawnDynamicPuddles(
 }
 
 /**
- * Motor modular de los 16 modificadores de Solis Putt (Fase 6).
+ * Motor modular de los 16 modificadores de Solis Golf (Fase 6).
  * Gestiona efectos globales (por turnos totales), efectos personales (por turno del jugador)
  * y efectos instantáneos / dirigidos sobre rivales.
  */
